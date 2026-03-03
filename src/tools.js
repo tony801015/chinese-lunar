@@ -25,17 +25,26 @@ const tools = {
     if (year === '' || year === undefined) {
       year = yearDate.toString();
     }
+    // 确保月份是两位数
     if (month === '' || month === undefined) {
       month = monthDate + 1 < 9
         ? (`0${(monthDate + 1).toString()}`)
         : (monthDate + 1).toString();
-      // month = (monthDate + 1).toString();
+    } else {
+      // 格式化传入的月份
+      const monthNum = parseInt(month, 10);
+      month = monthNum < 10 ? `0${monthNum}` : monthNum.toString();
     }
+    
+    // 确保日期是两位数
     if (day === '' || day === undefined) {
       day = date < 9
         ? (`0${(date).toString()}`)
         : (date).toString();
-      // day = (date).toString();
+    } else {
+      // 格式化传入的日期
+      const dayNum = parseInt(day, 10);
+      day = dayNum < 10 ? `0${dayNum}` : dayNum.toString();
     }
     return {
       year, month, day
