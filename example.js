@@ -1,13 +1,17 @@
+
 /* eslint-disable no-unused-expressions */
 let lunar;
 process.env.DEV === 'true' ? lunar = require('./index') : lunar = require('./main');
 const lunarTools = require('./src/tools');
 const { cangGan, duodecimalCycle } = require('./src/config');
-
+// 测试 setDate 函数
+console.log('测试 setDate 函数:');
+console.log(lunarTools.setDate('1999', '2', '2'));
+console.log(lunarTools.setDate('1999', '02', '02'));
 // console.log(process.memoryUsage());
 // console.log(lunarTools.findTenGod('癸', '己')); // 副星
 // console.log(cangGan[duodecimalCycle.indexOf('未')]); // 藏幹
-const data = lunar('2008', '08', '01')
+const data = lunar('1999', '2', '2')
   // .setTime('00')
   // .setChineseAge('戊子')
   .getJson(); // '2008', '08', '01'
@@ -26,10 +30,10 @@ console.log(data);
 // console.log(`時=> ${data.chineseTime}, 十神=> ${data.chineseTimeTenGod}`);
 
 // 胎元  月柱 己未  月干后位胎元干，月支后三胎元支。  己 -1 = 庚, 未 -3 = 未 申 酉 戌
-const TaiYuan = lunar('2008', '08', '01')
-  .setTime('00')
-  .setChineseAge('戊子')
-  .getJson();
+ const TaiYuan = lunar('2008', '08', '01')
+   .setTime('00')
+   .setChineseAge('戊子')
+   .getJson();
 // .getDuodecimalCycleToDecimalCycle('子');
 
 // console.log(TaiYuan);
@@ -48,4 +52,4 @@ const TaiYuan = lunar('2008', '08', '01')
 // DEV
 // const lunar = require('./index');
 
-// console.log(lunar().getJson());｀
+// console.log(lunar().getJson());
